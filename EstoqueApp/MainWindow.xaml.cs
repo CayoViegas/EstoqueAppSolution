@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using EstoqueApp.Services;
 
 namespace EstoqueApp
 {
@@ -16,9 +17,16 @@ namespace EstoqueApp
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        private readonly DataService _dataService;
+
         public MainWindow()
         {
             InitializeComponent();
+
+            _dataService = new DataService();
+
+            CargaInicialService.SemearDadosIniciais(_dataService);
         }
     }
 }
