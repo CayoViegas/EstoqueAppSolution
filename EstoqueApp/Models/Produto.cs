@@ -4,7 +4,7 @@ using System.Text;
 
 namespace EstoqueApp.Models
 {
-    internal class Produto
+    public class Produto
     {
         public int Id { get; set; }
         public string Localizacao { get; set; }
