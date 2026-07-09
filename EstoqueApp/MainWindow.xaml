@@ -114,8 +114,89 @@
             </TabItem>
 
             <TabItem Header="ENTRADA/SAÍDA" FontSize="16" FontWeight="Bold">
-                <Grid Margin="20">
-                    <TextBlock Text="Tela de processamento em lote será construída aqui..." FontSize="20" Foreground="Gray" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4*"/>
+                        <ColumnDefinition Width="5*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="10" Margin="0,0,0,10">
+                            <TextBox x:Name="txtBuscaVale" FontSize="16" Padding="8" TextChanged="txtBuscaVale_TextChanged"
+                         ToolTip="Digite para encontrar o produto que deseja movimentar..."/>
+                        </Border>
+
+                        <ListBox x:Name="ListaSelecaoProdutos" Grid.Row="1" Background="White" BorderBrush="#E2E8F0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="10" BorderBrush="#F1F5F9" BorderThickness="0,0,0,1">
+                                        <Grid Width="380">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Categoria}" FontWeight="Bold" FontSize="16"/>
+                                                <TextBlock Text="{Binding Dimensao}" FontSize="13" Foreground="Gray"/>
+                                            </StackPanel>
+                                            <Button Content="+ Adicionar" HorizontalAlignment="Right" Padding="10,5" 
+                                        Background="#10B981" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                        Click="BtnAdicionarAoVale_Click" Tag="{Binding}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+
+                    <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="15" BorderBrush="#E2E8F0" BorderThickness="1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                                <TextBlock Text="Tipo de Movimentação:" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#475569"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="RadioSaida" Content="SAÍDA" IsChecked="True" FontSize="14" FontWeight="Bold" Foreground="#DC2626" Margin="0,0,20,0"/>
+                                    <RadioButton x:Name="RadioEntrada" Content="ENTRADA" FontSize="14" FontWeight="Bold" Foreground="#16A34A"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Margin="0,0,0,15">
+                                <TextBlock Text="Número do Vale / Identificador:" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#475569"/>
+                                <TextBox x:Name="txtIdentificadorVale" FontSize="16" Padding="8" Text="VALE-"/>
+                            </StackPanel>
+
+                            <ListView x:Name="GridItensVale" Grid.Row="2" Margin="0,0,0,15" BorderThickness="0">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Header="Produto" DisplayMemberBinding="{Binding Categoria}" Width="150"/>
+                                        <GridViewColumn Header="Medida" DisplayMemberBinding="{Binding Dimensao}" Width="80"/>
+                                        <GridViewColumn Header="Quantidade" Width="180">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Content="-" Padding="8,2" Click="BtnDiminuir_Click" Margin="0,0,5,0"/>
+                                                        <TextBox Text="{Binding QuantidadeMovimentada, UpdateSourceTrigger=PropertyChanged}" Width="60" TextAlignment="Center" FontSize="14" Padding="2"/>
+                                                        <Button Content="+" Padding="8,2" Click="BtnAumentar_Click" Margin="5,0,0,0"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+
+                            <Button x:Name="BtnProcessarVale" Grid.Row="3" Content="PROCESSAR VALE NO ESTOQUE" 
+                        Background="#2563EB" Foreground="White" FontSize="18" FontWeight="Black" Padding="15"
+                        Click="BtnProcessarVale_Click"/>
+                        </Grid>
+                    </Border>
                 </Grid>
             </TabItem>
 
