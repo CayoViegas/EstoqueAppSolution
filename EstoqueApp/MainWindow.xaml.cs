@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,7 +17,10 @@ namespace EstoqueApp
         private readonly DataService _dataService;
 
         private ObservableCollection<Produto> _produtosExibicao;
-        private System.Collections.Generic.List<Produto> _todosProdutosBanco;
+        private List<Produto> _todosProdutosBanco;
+
+        private ObservableCollection<Produto> _produtosSelecaoVale;
+        private ObservableCollection<ItemValeAuxiliar> _itensNoValeAtual;
 
         public MainWindow()
         {
@@ -24,34 +29,167 @@ namespace EstoqueApp
             _dataService = new DataService();
             CargaInicialService.SemearDadosIniciais(_dataService);
 
+            _itensNoValeAtual = new ObservableCollection<ItemValeAuxiliar>();
+            GridItensVale.ItemsSource = _itensNoValeAtual;
+
             CarregarEstoqueNaTela();
         }
 
         private void CarregarEstoqueNaTela()
         {
             _todosProdutosBanco = _dataService.ObterTodosProdutos();
-            _produtosExibicao = new ObservableCollection<Produto>(_todosProdutosBanco);
 
+            _produtosExibicao = new ObservableCollection<Produto>(_todosProdutosBanco);
             ListaProdutos.ItemsSource = _produtosExibicao;
+
+            _produtosSelecaoVale = new ObservableCollection<Produto>(_todosProdutosBanco);
+            ListaSelecaoProdutos.ItemsSource = _produtosSelecaoVale;
         }
 
         private void txtBusca_TextChanged(object sender, TextChangedEventArgs e)
         {
             var termo = txtBusca.Text.ToLower();
+            var filtrados = FiltrarProdutosDoBanco(termo);
 
-            var filtrados = _todosProdutosBanco.Where(p =>
+            _produtosExibicao.Clear();
+            foreach (var item in filtrados) _produtosExibicao.Add(item);
+        }
+
+        private void txtBuscaVale_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            var termo = txtBuscaVale.Text.ToLower();
+            var filtrados = FiltrarProdutosDoBanco(termo);
+
+            _produtosSelecaoVale.Clear();
+            foreach (var item in filtrados) _produtosSelecaoVale.Add(item);
+        }
+
+        private List<Produto> FiltrarProdutosDoBanco(string termo)
+        {
+            return _todosProdutosBanco.Where(p =>
                 (p.Categoria != null && p.Categoria.ToLower().Contains(termo)) ||
                 (p.Dimensao != null && p.Dimensao.ToLower().Contains(termo)) ||
                 (p.Localizacao != null && p.Localizacao.ToLower().Contains(termo)) ||
                 (p.Sobra != null && p.Sobra.ToLower().Contains(termo)) ||
                 (p.Observacoes != null && p.Observacoes.ToLower().Contains(termo))
             ).ToList();
+        }
 
-            _produtosExibicao.Clear();
-            foreach (var item in filtrados)
+        private void BtnAdicionarAoVale_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is Produto produtoSelecionado)
             {
-                _produtosExibicao.Add(item);
+                var itemExistente = _itensNoValeAtual.FirstOrDefault(x => x.Id == produtoSelecionado.Id);
+
+                if (itemExistente != null)
+                {
+                    itemExistente.QuantidadeMovimentada += 1;
+                }
+                else
+                {
+                    _itensNoValeAtual.Add(new ItemValeAuxiliar
+                    {
+                        Id = produtoSelecionado.Id,
+                        Categoria = produtoSelecionado.Categoria,
+                        Dimensao = produtoSelecionado.Dimensao,
+                        ProdutoOriginal = produtoSelecionado,
+                        QuantidadeMovimentada = 1
+                    });
+                }
             }
+        }
+
+        private void BtnAumentar_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.DataContext is ItemValeAuxiliar item)
+            {
+                item.QuantidadeMovimentada += 1;
+            }
+        }
+
+        private void BtnDiminuir_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.DataContext is ItemValeAuxiliar item)
+            {
+                if (item.QuantidadeMovimentada > 1)
+                {
+                    item.QuantidadeMovimentada -= 1;
+                }
+                else
+                {
+                    _itensNoValeAtual.Remove(item);
+                }
+            }
+        }
+
+        private void BtnProcessarVale_Click(object sender, RoutedEventArgs e)
+        {
+            string loteId = txtIdentificadorVale.Text.Trim();
+
+            if (string.IsNullOrEmpty(loteId) || loteId == "VALE-")
+            {
+                MessageBox.Show("Por favor, introduza um número ou identificador válido para este Vale.", "Aviso", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!_itensNoValeAtual.Any())
+            {
+                MessageBox.Show("O Vale atual está vazio. Adicione produtos antes de processar.", "Aviso", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            string tipoMovimentacao = RadioSaida.IsChecked == true ? "SAÍDA" : "ENTRADA";
+
+            var listaParaProcessar = new List<(Produto produto, int quantidadeMovimentada)>();
+            foreach (var item in _itensNoValeAtual)
+            {
+                listaParaProcessar.Add((item.ProdutoOriginal, item.QuantidadeMovimentada));
+            }
+
+            try
+            {
+                _dataService.ProcessarVale(loteId, tipoMovimentacao, listaParaProcessar);
+
+                MessageBox.Show($"{tipoMovimentacao} processada com sucesso! O estoque foi updated.", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                _itensNoValeAtual.Clear();
+                txtIdentificadorVale.Text = "VALE-";
+                txtBuscaVale.Text = "";
+
+                CarregarEstoqueNaTela();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro crítico ao processar o Vale: {ex.Message}", "Erro de Sistema", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+    }
+
+    public class ItemValeAuxiliar : INotifyPropertyChanged
+    {
+        public int Id { get; set; }
+        public string Categoria { get; set; }
+        public string Dimensao { get; set; }
+        public Produto ProdutoOriginal { get; set; }
+
+        private int _quantidadeMovimentada;
+        public int QuantidadeMovimentada
+        {
+            get => _quantidadeMovimentada;
+            set
+            {
+                if (_quantidadeMovimentada != value)
+                {
+                    _quantidadeMovimentada = value;
+                    OnPropertyChanged(nameof(QuantidadeMovimentada));
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string name)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 
@@ -67,7 +205,6 @@ namespace EstoqueApp
                 }
                 catch { }
             }
-
             return parameter?.ToString() == "Texto" ? new SolidColorBrush(Color.FromRgb(33, 37, 41)) : Brushes.White;
         }
 
