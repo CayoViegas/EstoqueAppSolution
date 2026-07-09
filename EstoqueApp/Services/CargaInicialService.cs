@@ -41,7 +41,7 @@ namespace EstoqueApp.Services
                     QuantidadeUnidadesTotal = 42,
                     UnidadesPorFardo = 1,
                     Sobra = "100 un",
-                    Observacoes = "",
+                    Observacoes = "Gratidão",
                     CorHexDecimalCard = "#FF04D6",
                     CorHexDecimalTexto = "#000000"
                 },
@@ -55,7 +55,7 @@ namespace EstoqueApp.Services
                     QuantidadeUnidadesTotal = 26,
                     UnidadesPorFardo = 12,
                     Sobra = "",
-                    Observacoes = "",
+                    Observacoes = "Produto Novo",
                     CorHexDecimalCard = "#FFFFFF",
                     CorHexDecimalTexto = "#212529"
                 }

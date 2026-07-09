@@ -27,16 +27,33 @@ namespace EstoqueApp.Models
             {
                 if (UnidadesPorFardo <= 1)
                 {
-                    return $"{QuantidadeUnidadesTotal} un/pcts";
+                    return $"{QuantidadeUnidadesTotal} pcts";
                 }
 
                 int fardosFechados = QuantidadeUnidadesTotal / UnidadesPorFardo;
-                int unidadesSoltas = QuantidadeUnidadesTotal % UnidadesPorFardo;
+                return $"{fardosFechados} Fardo(s)";
+            }
+        }
 
-                if (unidadesSoltas == 0)
-                    return $"{fardosFechados} Fardo(s)";
+        public string SobraFormatadaExibicao
+        {
+            get
+            {
+                int unidadesSoltas = UnidadesPorFardo > 1 ? QuantidadeUnidadesTotal % UnidadesPorFardo : 0;
 
-                return $"{fardosFechados} Fardo(s) e {unidadesSoltas} un. soltas";
+                var partes = new System.Collections.Generic.List<string>();
+
+                if (!string.IsNullOrWhiteSpace(Sobra))
+                { 
+                    partes.Add(Sobra);
+                }
+
+                if (unidadesSoltas > 0)
+                {
+                    partes.Add($"{unidadesSoltas} un. soltas");
+                }
+
+                return partes.Count > 0 ? string.Join(" | ", partes) : "-";
             }
         }
     }
