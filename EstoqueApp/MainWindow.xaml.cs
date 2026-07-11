@@ -163,6 +163,22 @@ namespace EstoqueApp
                 MessageBox.Show($"Erro crítico ao processar o Vale: {ex.Message}", "Erro de Sistema", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void BtnNovoProduto_Click(object sender, RoutedEventArgs e)
+        {
+            ProdutoWindow popup = new ProdutoWindow();
+            popup.Owner = this;
+
+            if (popup.ShowDialog() == true)
+            {
+                Produto novoProduto = popup.ProdutoResultado;
+                _dataService.SalvarProduto(novoProduto);
+
+                MessageBox.Show("Produto cadastrado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                CarregarEstoqueNaTela();
+            }
+        }
     }
 
     public class ItemValeAuxiliar : INotifyPropertyChanged
