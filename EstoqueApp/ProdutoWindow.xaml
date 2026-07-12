@@ -76,6 +76,18 @@
                             <Button Width="35" Height="25" Background="#FEF2CB" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FEF2CB|#000000" ToolTip="Espessura 0,12"/>
                             <Button Width="35" Height="25" Background="#000000" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#000000|#FFFFFF" ToolTip="Preto"/>
                             <Button Width="35" Height="25" Background="#BF9000" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#BF9000|#000000" ToolTip="Canela"/>
+                            <Button Width="35" Height="25" Background="#FC0FC0" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FC0FC0|#000000" ToolTip="Rosa"/>
+                            <Button Width="35" Height="25" Background="#FFEF00" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFEF00|#000000" ToolTip="Amarelo"/>
+                            <Button Width="35" Height="25" Background="#0000DD" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#0000DD|#FFFFFF" ToolTip="Azul"/>
+                            <Button Width="35" Height="25" Background="#80DAEB" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#80DAEB|#000000" ToolTip="Azul Claro"/>
+                            <Button Width="35" Height="25" Background="#808080" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#808080|#000000" ToolTip="Cinza"/>
+                            <Button Width="35" Height="25" Background="#FFA500" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFA500|#000000" ToolTip="Laranja"/>
+                            <Button Width="35" Height="25" Background="#993399" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#993399|#000000" ToolTip="Roxo"/>
+                            <Button Width="35" Height="25" Background="#FFB7CE" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFB7CE|#000000" ToolTip="Rosa Bebê"/>
+                            <Button Width="35" Height="25" Background="#9400D3" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#9400D3|#FFFFFF" ToolTip="Violeta"/>
+                            <Button Width="35" Height="25" Background="#32CD32" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#32CD32|#000000" ToolTip="Verde"/>
+                            <Button Width="35" Height="25" Background="#FF0000" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FF0000|#FFFFFF" ToolTip="Vermelho"/>
+                            <Button Width="35" Height="25" Background="#DAA520" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#DAA520|#000000" ToolTip="Dourado"/>
                             <Button Width="35" Height="25" Background="#FFFFFF" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFFFFF|#000000" ToolTip="Branco / Sem Cor / Padrão"/>
                         </WrapPanel>
 

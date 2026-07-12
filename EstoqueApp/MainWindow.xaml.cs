@@ -179,6 +179,25 @@ namespace EstoqueApp
                 CarregarEstoqueNaTela();
             }
         }
+
+        private void CardProduto_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (e.ClickCount == 2 && sender is Border bordaDoCard && bordaDoCard.DataContext is Produto produtoSelecionado)
+            {
+                ProdutoWindow popup = new ProdutoWindow(produtoSelecionado);
+                popup.Owner = this;
+
+                if (popup.ShowDialog() == true)
+                {
+                    Produto produtoAtualizado = popup.ProdutoResultado;
+                    _dataService.SalvarProduto(produtoAtualizado);
+
+                    MessageBox.Show("Produto atualizado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    CarregarEstoqueNaTela();
+                }
+            }
+        }
     }
 
     public class ItemValeAuxiliar : INotifyPropertyChanged

@@ -51,7 +51,8 @@
                                 <DataTemplate>
                                     <Border Width="300" Height="200" Margin="10" Padding="15" CornerRadius="12" 
                                             Background="{Binding CorHexDecimalCard, Converter={StaticResource HexToBrush}}"
-                                            BorderBrush="#E2E8F0" BorderThickness="1">
+                                            BorderBrush="#E2E8F0" BorderThickness="1"
+                                            MouseLeftButtonDown="CardProduto_MouseLeftButtonDown" Cursor="Hand">
 
                                         <Grid>
                                             <Grid.RowDefinitions>
