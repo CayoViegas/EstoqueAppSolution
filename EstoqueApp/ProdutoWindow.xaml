@@ -67,38 +67,80 @@
                     <StackPanel>
                         <TextBlock Text="Customização Visual do Card" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,8"/>
 
-                        <TextBlock Text="Selecione a etiqueta colorida correspondente:" FontSize="12" Foreground="#64748B" Margin="0,0,0,6"/>
-
+                        <TextBlock Text="Cor Primária (Embalagem/Sacola):" FontSize="12" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,6"/>
                         <WrapPanel Margin="0,0,0,12">
-                            <Button Width="35" Height="25" Background="#FFCCFF" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFCCFF|#000000" ToolTip="Espessura 0,06"/>
-                            <Button Width="35" Height="25" Background="#BDD6EE" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#BDD6EE|#000000" ToolTip="Espessura 0,08"/>
-                            <Button Width="35" Height="25" Background="#C5E0B3" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#C5E0B3|#000000" ToolTip="Espessura 0,10"/>
-                            <Button Width="35" Height="25" Background="#FEF2CB" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FEF2CB|#000000" ToolTip="Espessura 0,12"/>
-                            <Button Width="35" Height="25" Background="#000000" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#000000|#FFFFFF" ToolTip="Preto"/>
-                            <Button Width="35" Height="25" Background="#BF9000" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#BF9000|#000000" ToolTip="Canela"/>
-                            <Button Width="35" Height="25" Background="#FC0FC0" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FC0FC0|#000000" ToolTip="Rosa"/>
-                            <Button Width="35" Height="25" Background="#FFEF00" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFEF00|#000000" ToolTip="Amarelo"/>
-                            <Button Width="35" Height="25" Background="#0000DD" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#0000DD|#FFFFFF" ToolTip="Azul"/>
-                            <Button Width="35" Height="25" Background="#80DAEB" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#80DAEB|#000000" ToolTip="Azul Claro"/>
-                            <Button Width="35" Height="25" Background="#808080" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#808080|#000000" ToolTip="Cinza"/>
-                            <Button Width="35" Height="25" Background="#FFA500" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFA500|#000000" ToolTip="Laranja"/>
-                            <Button Width="35" Height="25" Background="#993399" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#993399|#000000" ToolTip="Roxo"/>
-                            <Button Width="35" Height="25" Background="#FFB7CE" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFB7CE|#000000" ToolTip="Rosa Bebê"/>
-                            <Button Width="35" Height="25" Background="#9400D3" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#9400D3|#FFFFFF" ToolTip="Violeta"/>
-                            <Button Width="35" Height="25" Background="#32CD32" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#32CD32|#000000" ToolTip="Verde"/>
-                            <Button Width="35" Height="25" Background="#FF0000" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FF0000|#FFFFFF" ToolTip="Vermelho"/>
-                            <Button Width="35" Height="25" Background="#DAA520" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#DAA520|#000000" ToolTip="Dourado"/>
-                            <Button Width="35" Height="25" Background="#FFFFFF" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorRapida_Click" Tag="#FFFFFF|#000000" ToolTip="Branco / Sem Cor / Padrão"/>
+                            <Button Width="35" Height="25" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FFFFFF" ToolTip="Sem Cor / Padrão">
+                                <Button.Background>
+                                    <DrawingBrush Stretch="None" TileMode="None">
+                                        <DrawingBrush.Drawing>
+                                            <GeometryDrawing Brush="White">
+                                                <GeometryDrawing.Geometry>
+                                                    <RectangleGeometry Rect="0,0,35,25" />
+                                                </GeometryDrawing.Geometry>
+                                                <GeometryDrawing.Pen>
+                                                    <Pen Brush="Red" Thickness="2" />
+                                                </GeometryDrawing.Pen>
+                                            </GeometryDrawing>
+                                        </DrawingBrush.Drawing>
+                                        <DrawingBrush.Transform>
+                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                        </DrawingBrush.Transform>
+                                    </DrawingBrush>
+                                </Button.Background>
+                                <Button.Content>
+                                    <Canvas Width="35" Height="25" ClipToBounds="True">
+                                        <Rectangle Width="35" Height="25" Fill="White"/>
+                                        <Line X1="0" Y1="25" X2="35" Y2="0" Stroke="Red" StrokeThickness="2" />
+                                    </Canvas>
+                                </Button.Content>
+                            </Button>
+
+                            <Button Width="35" Height="25" Background="#FFCCFF" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FFCCFF" ToolTip="Espessura 0,06"/>
+                            <Button Width="35" Height="25" Background="#BDD6EE" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#BDD6EE" ToolTip="Espessura 0,08"/>
+                            <Button Width="35" Height="25" Background="#C5E0B3" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#C5E0B3" ToolTip="Espessura 0,10"/>
+                            <Button Width="35" Height="25" Background="#FEF2CB" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FEF2CB" ToolTip="Espessura 0,12"/>
+                            <Button Width="35" Height="25" Background="#000000" BorderBrush="#94A3B8" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#000000" ToolTip="Preto"/>
+                            <Button Width="35" Height="25" Background="#BF9000" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#BF9000" ToolTip="Canela"/>
+                            <Button Width="35" Height="25" Background="#FC0FC0" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FC0FC0" ToolTip="Rosa"/>
+                            <Button Width="35" Height="25" Background="#FFEF00" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FFEF00" ToolTip="Amarelo"/>
+                            <Button Width="35" Height="25" Background="#0000DD" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#0000DD" ToolTip="Azul"/>
+                            <Button Width="35" Height="25" Background="#80DAEB" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#80DAEB" ToolTip="Azul Claro"/>
+                            <Button Width="35" Height="25" Background="#808080" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#808080" ToolTip="Cinza"/>
+                            <Button Width="35" Height="25" Background="#FFA500" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FFA500" ToolTip="Laranja"/>
+                            <Button Width="35" Height="25" Background="#993399" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#993399" ToolTip="Roxo"/>
+                            <Button Width="35" Height="25" Background="#FFB7CE" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FFB7CE" ToolTip="Rosa Bebê"/>
+                            <Button Width="35" Height="25" Background="#9400D3" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#9400D3" ToolTip="Violeta"/>
+                            <Button Width="35" Height="25" Background="#32CD32" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#32CD32" ToolTip="Verde"/>
+                            <Button Width="35" Height="25" Background="#FF0000" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#FF0000" ToolTip="Vermelho"/>
+                            <Button Width="35" Height="25" Background="#DAA520" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorPrimaria_Click" Tag="#DAA520" ToolTip="Dourado"/>
+                        </WrapPanel>
+
+                        <TextBlock Text="Cor Secundária (Escrita/Estampa):" FontSize="12" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,6"/>
+                        <WrapPanel Margin="0,0,0,12">
+                            <Button Width="35" Height="25" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorSecundaria_Click" Tag="Transparent" ToolTip="Sem Cor Secundária">
+                                <Button.Content>
+                                    <Canvas Width="35" Height="25" ClipToBounds="True">
+                                        <Rectangle Width="35" Height="25" Fill="White"/>
+                                        <Line X1="0" Y1="25" X2="35" Y2="0" Stroke="Red" StrokeThickness="2" />
+                                    </Canvas>
+                                </Button.Content>
+                            </Button>
+
+                            <Button Width="35" Height="25" Background="#000000" BorderBrush="#94A3B8" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorSecundaria_Click" Tag="#000000" ToolTip="Preto"/>
+                            <Button Width="35" Height="25" Background="#FFFFFF" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorSecundaria_Click" Tag="#FFFFFF" ToolTip="Branco"/>
+                            <Button Width="35" Height="25" Background="#FC0FC0" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorSecundaria_Click" Tag="#FC0FC0" ToolTip="Rosa"/>
+                            <Button Width="35" Height="25" Background="#DAA520" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorSecundaria_Click" Tag="#DAA520" ToolTip="Dourado"/>
+                            <Button Width="35" Height="25" Background="#C0C0C0" BorderBrush="#000000" BorderThickness="1" Margin="0,0,8,6" Cursor="Hand" Click="BtnCorSecundaria_Click" Tag="#C0C0C0" ToolTip="Prata"/>
                         </WrapPanel>
 
                         <UniformGrid Columns="2" Margin="0,5,0,0">
                             <StackPanel Margin="0,0,5,0">
-                                <TextBlock Text="Hexadecimal do Card:" FontSize="12" Foreground="#64748B" Margin="0,0,0,4"/>
+                                <TextBlock Text="Hexadecimal da Primária:" FontSize="12" Foreground="#64748B" Margin="0,0,0,4"/>
                                 <TextBox x:Name="txtCorCard" FontSize="14" Padding="4" Text="#FFFFFF"/>
                             </StackPanel>
                             <StackPanel Margin="5,0,0,0">
-                                <TextBlock Text="Hexadecimal do Texto:" FontSize="12" Foreground="#64748B" Margin="0,0,0,4"/>
-                                <TextBox x:Name="txtCorTexto" FontSize="14" Padding="4" Text="#212529"/>
+                                <TextBlock Text="Hexadecimal da Secundária:" FontSize="12" Foreground="#64748B" Margin="0,0,0,4"/>
+                                <TextBox x:Name="txtCorTexto" FontSize="14" Padding="4" Text="Transparent"/>
                             </StackPanel>
                         </UniformGrid>
                     </StackPanel>

@@ -245,4 +245,22 @@ namespace EstoqueApp
 
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) => null;
     }
+
+    public class ColorToVisibilityConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            string hex = value as string;
+
+            // Se a cor estiver vazia, for transparente, ou for o Branco absoluto (#FFFFFF), esconde a bolinha
+            if (string.IsNullOrEmpty(hex) || hex.Equals("Transparent", StringComparison.OrdinalIgnoreCase) || hex.Equals("#FFFFFF", StringComparison.OrdinalIgnoreCase))
+            {
+                return Visibility.Collapsed; // Esconde e não ocupa espaço na tela
+            }
+
+            return Visibility.Visible; // Mostra a bolinha se tiver uma cor real
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) => null;
+    }
 }

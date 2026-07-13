@@ -31,7 +31,7 @@ namespace EstoqueApp
             txtSobra.Text = produtoParaEditar.Sobra;
             txtObservacoes.Text = produtoParaEditar.Observacoes;
             txtCorCard.Text = produtoParaEditar.CorHexDecimalCard ?? "#FFFFFF";
-            txtCorTexto.Text = produtoParaEditar.CorHexDecimalTexto ?? "#212529";
+            txtCorTexto.Text = produtoParaEditar.CorHexDecimalTexto ?? "Transparent";
 
             foreach (ComboBoxItem item in cmbLocalizacao.Items)
             {
@@ -43,16 +43,19 @@ namespace EstoqueApp
             }
         }
 
-        private void BtnCorRapida_Click(object sender, RoutedEventArgs e)
+        private void BtnCorPrimaria_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button botaoClicado && botaoClicado.Tag is string configuracaoCores)
+            if (sender is Button botaoClicado && botaoClicado.Tag is string hexCor)
             {
-                var cores = configuracaoCores.Split('|');
-                if (cores.Length == 2)
-                {
-                    txtCorCard.Text = cores[0]; // Aplica o Hexadecimal do Card na caixa
-                    txtCorTexto.Text = cores[1]; // Aplica o Hexadecimal do Texto na caixa
-                }
+                txtCorCard.Text = hexCor;
+            }
+        }
+
+        private void BtnCorSecundaria_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button botaoClicado && botaoClicado.Tag is string hexCor)
+            {
+                txtCorTexto.Text = hexCor;
             }
         }
 
