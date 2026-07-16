@@ -22,6 +22,8 @@ namespace EstoqueApp
         private ObservableCollection<Produto> _produtosSelecaoVale;
         private ObservableCollection<ItemValeAuxiliar> _itensNoValeAtual;
 
+        private ObservableCollection<Transacao> _historicoTransacoes;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -44,6 +46,24 @@ namespace EstoqueApp
 
             _produtosSelecaoVale = new ObservableCollection<Produto>(_todosProdutosBanco);
             ListaSelecaoProdutos.ItemsSource = _produtosSelecaoVale;
+        }
+
+        private void CarregarHistoricoNaTela()
+        {
+            var transacoes = _dataService.ObterHistoricoTransacoes();
+            _historicoTransacoes = new ObservableCollection<Transacao>(transacoes);
+            DataGridHistorico.ItemsSource = _historicoTransacoes;
+        }
+
+        private void AbasPrincipais_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (e.Source is TabControl)
+            {
+                if (AbasPrincipais.SelectedIndex == 2)
+                {
+                    CarregarHistoricoNaTela();
+                }
+            }
         }
 
         private void txtBusca_TextChanged(object sender, TextChangedEventArgs e)
@@ -150,7 +170,7 @@ namespace EstoqueApp
             {
                 _dataService.ProcessarVale(loteId, tipoMovimentacao, listaParaProcessar);
 
-                MessageBox.Show($"{tipoMovimentacao} processada com sucesso! O estoque foi updated.", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show($"{tipoMovimentacao} processada com sucesso! O estoque foi atualizado.", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 _itensNoValeAtual.Clear();
                 txtIdentificadorVale.Text = "VALE-";
@@ -192,9 +212,37 @@ namespace EstoqueApp
                     Produto produtoAtualizado = popup.ProdutoResultado;
                     _dataService.SalvarProduto(produtoAtualizado);
 
-                    MessageBox.Show("Produto atualizado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Produto updated com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
 
                     CarregarEstoqueNaTela();
+                }
+            }
+        }
+
+        private void BtnRollbackVale_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.CommandParameter is string loteValeId)
+            {
+                var resposta = MessageBox.Show($"Tem certeza que deseja DESFAZER totalmente o {loteValeId}?\nEsta ação irá estornar todas as quantidades deste lote no estoque.",
+                                               "Confirmação de Rollback",
+                                               MessageBoxButton.YesNo,
+                                               MessageBoxImage.Question);
+
+                if (resposta == MessageBoxResult.Yes)
+                {
+                    bool sucesso = _dataService.DesfazerVale(loteValeId);
+
+                    if (sucesso)
+                    {
+                        MessageBox.Show($"O {loteValeId} foi anulado e o estoque foi estornado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                        CarregarEstoqueNaTela();
+                        CarregarHistoricoNaTela();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Não foi possível desfazer este Vale. Ele pode já ter sido anulado.", "Aviso", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
                 }
             }
         }
@@ -242,7 +290,6 @@ namespace EstoqueApp
             }
             return parameter?.ToString() == "Texto" ? new SolidColorBrush(Color.FromRgb(33, 37, 41)) : Brushes.White;
         }
-
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) => null;
     }
 
@@ -251,16 +298,12 @@ namespace EstoqueApp
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
             string hex = value as string;
-
-            // Se a cor estiver vazia, for transparente, ou for o Branco absoluto (#FFFFFF), esconde a bolinha
             if (string.IsNullOrEmpty(hex) || hex.Equals("Transparent", StringComparison.OrdinalIgnoreCase) || hex.Equals("#FFFFFF", StringComparison.OrdinalIgnoreCase))
             {
-                return Visibility.Collapsed; // Esconde e não ocupa espaço na tela
+                return Visibility.Collapsed;
             }
-
-            return Visibility.Visible; // Mostra a bolinha se tiver uma cor real
+            return Visibility.Visible;
         }
-
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) => null;
     }
 }

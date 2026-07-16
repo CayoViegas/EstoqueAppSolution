@@ -23,7 +23,7 @@
             </Grid>
         </Border>
 
-        <TabControl Grid.Row="1" Margin="10" Background="Transparent" BorderThickness="0">
+        <TabControl x:Name="AbasPrincipais" Grid.Row="1" Margin="10" Background="Transparent" BorderThickness="0" SelectionChanged="AbasPrincipais_SelectionChanged">
 
             <TabItem Header="CONSULTAR ESTOQUE" FontSize="16" FontWeight="Bold">
                 <Grid Margin="10">
@@ -51,9 +51,8 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Width="310" Height="190" Margin="10" CornerRadius="10" 
-                Background="White" BorderBrush="#E2E8F0" BorderThickness="1"
-                MouseLeftButtonDown="CardProduto_MouseLeftButtonDown" Cursor="Hand">
-
+                                            Background="White" BorderBrush="#E2E8F0" BorderThickness="1"
+                                            MouseLeftButtonDown="CardProduto_MouseLeftButtonDown" Cursor="Hand">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="8"/>
@@ -61,7 +60,7 @@
                                             </Grid.ColumnDefinitions>
 
                                             <Border Grid.Column="0" CornerRadius="10,0,0,10"
-                        Background="{Binding CorHexDecimalCard, Converter={StaticResource HexToBrush}}"/>
+                                                    Background="{Binding CorHexDecimalCard, Converter={StaticResource HexToBrush}}"/>
 
                                             <Grid Grid.Column="1" Margin="15,12,15,12">
                                                 <Grid.RowDefinitions>
@@ -73,18 +72,15 @@
                                                 <Grid Grid.Row="0">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" MaxWidth="180" HorizontalAlignment="Left">
                                                         <TextBlock Text="{Binding Categoria}" FontSize="18" FontWeight="Bold" Foreground="#1E293B" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
-
                                                         <StackPanel Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
-
                                                             <Border Width="14" Height="14" CornerRadius="7" BorderBrush="#CBD5E1" BorderThickness="1" Margin="0,0,4,0"
-            Background="{Binding CorHexDecimalCard, Converter={StaticResource HexToBrush}}"
-            Visibility="{Binding CorHexDecimalCard, Converter={StaticResource ColorToVisibility}}"
-            ToolTip="Cor da Embalagem"/>
-
+                                                                    Background="{Binding CorHexDecimalCard, Converter={StaticResource HexToBrush}}"
+                                                                    Visibility="{Binding CorHexDecimalCard, Converter={StaticResource ColorToVisibility}}"
+                                                                    ToolTip="Cor da Embalagem"/>
                                                             <Border Width="14" Height="14" CornerRadius="7" BorderBrush="#CBD5E1" BorderThickness="1"
-            Background="{Binding CorHexDecimalTexto, Converter={StaticResource HexToBrush}}"
-            Visibility="{Binding CorHexDecimalTexto, Converter={StaticResource ColorToVisibility}}"
-            ToolTip="Cor da Escrita / Estampa"/>
+                                                                    Background="{Binding CorHexDecimalTexto, Converter={StaticResource HexToBrush}}"
+                                                                    Visibility="{Binding CorHexDecimalTexto, Converter={StaticResource ColorToVisibility}}"
+                                                                    ToolTip="Cor da Escrita / Estampa"/>
                                                         </StackPanel>
                                                     </StackPanel>
 
@@ -98,17 +94,14 @@
                                                         <TextBlock Text="Medida: " FontSize="13" FontWeight="SemiBold" Foreground="#64748B" DockPanel.Dock="Left"/>
                                                         <TextBlock Text="{Binding Dimensao}" FontSize="13" FontWeight="Medium" Foreground="#334155"/>
                                                     </DockPanel>
-
                                                     <DockPanel LastChildFill="True" Margin="0,2,0,0">
                                                         <TextBlock Text="Embalagem: " FontSize="12" FontWeight="SemiBold" Foreground="#64748B" DockPanel.Dock="Left"/>
                                                         <TextBlock Text="{Binding TipoEmbalagem}" FontSize="12" Foreground="#334155"/>
                                                     </DockPanel>
-
                                                     <DockPanel LastChildFill="True" Margin="0,2,0,0">
                                                         <TextBlock Text="Sobra: " FontSize="12" FontWeight="SemiBold" Foreground="#64748B" DockPanel.Dock="Left"/>
                                                         <TextBlock Text="{Binding SobraFormatadaExibicao}" FontSize="12" FontStyle="Italic" Foreground="#047857"/>
                                                     </DockPanel>
-
                                                     <DockPanel LastChildFill="True" Margin="0,2,0,0">
                                                         <TextBlock Text="Obs: " FontSize="12" FontWeight="SemiBold" Foreground="#64748B" DockPanel.Dock="Left"/>
                                                         <TextBlock Text="{Binding Observacoes}" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="#475569"/>
@@ -121,7 +114,6 @@
                                                         <TextBlock Text="{Binding QuantidadeFormatadaExibicao}" FontSize="20" FontWeight="Black" Foreground="#1E3A8A"/>
                                                     </StackPanel>
                                                 </Border>
-
                                             </Grid>
                                         </Grid>
                                     </Border>
@@ -129,7 +121,6 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
-
                 </Grid>
             </TabItem>
 
@@ -148,7 +139,7 @@
 
                         <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="10" Margin="0,0,0,10">
                             <TextBox x:Name="txtBuscaVale" FontSize="16" Padding="8" TextChanged="txtBuscaVale_TextChanged"
-                         ToolTip="Digite para encontrar o produto que deseja movimentar..."/>
+                                     ToolTip="Digite para encontrar o produto que deseja movimentar..."/>
                         </Border>
 
                         <ListBox x:Name="ListaSelecaoProdutos" Grid.Row="1" Background="White" BorderBrush="#E2E8F0">
@@ -161,8 +152,8 @@
                                                 <TextBlock Text="{Binding Dimensao}" FontSize="13" Foreground="Gray"/>
                                             </StackPanel>
                                             <Button Content="+ Adicionar" HorizontalAlignment="Right" Padding="10,5" 
-                                        Background="#10B981" Foreground="White" FontWeight="Bold" BorderThickness="0"
-                                        Click="BtnAdicionarAoVale_Click" Tag="{Binding}"/>
+                                                    Background="#10B981" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                                    Click="BtnAdicionarAoVale_Click" Tag="{Binding}"/>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -213,10 +204,105 @@
                             </ListView>
 
                             <Button x:Name="BtnProcessarVale" Grid.Row="3" Content="PROCESSAR VALE NO ESTOQUE" 
-                        Background="#2563EB" Foreground="White" FontSize="18" FontWeight="Black" Padding="15"
-                        Click="BtnProcessarVale_Click"/>
+                                    Background="#2563EB" Foreground="White" FontSize="18" FontWeight="Black" Padding="15"
+                                    Click="BtnProcessarVale_Click"/>
                         </Grid>
                     </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="HISTÓRICO DE VALES" FontSize="16" FontWeight="Bold">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="12" Margin="0,0,0,15">
+                        <TextBlock FontSize="14" Foreground="#475569" TextWrapping="Wrap">
+                            <Run FontWeight="Bold" Text="💡 Sistema de Segurança da Expedição:"/>
+                            <Run Text=" Abaixo estão listadas todas as movimentações. Clicar no botão 'Desfazer Vale' irá estornar o lote inteiro do estoque e marcar as linhas como anuladas automaticamente."/>
+                        </TextBlock>
+                    </Border>
+
+                    <DataGrid x:Name="DataGridHistorico" Grid.Row="1" AutoGenerateColumns="False" 
+                              Background="White" BorderBrush="#E2E8F0" IsReadOnly="True" FontSize="14" RowHeaderWidth="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Data / Hora" Binding="{Binding DataHora, StringFormat=\{0:dd/MM/yyyy HH:mm:ss\}}" Width="150"/>
+                            <DataGridTextColumn Header="Nº do Vale" Binding="{Binding LoteValeId}" Width="130" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="Produto" Binding="{Binding CategoriaProduto}" Width="150"/>
+                            <DataGridTextColumn Header="Medida" Binding="{Binding DimensaoProduto}" Width="100"/>
+
+                            <DataGridTemplateColumn Header="Movimentação" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TipoMovimentacao}" FontWeight="Bold" Margin="5,0,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding TipoMovimentacao}" Value="ENTRADA">
+                                                            <Setter Property="Foreground" Value="#16A34A"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding TipoMovimentacao}" Value="SAÍDA">
+                                                            <Setter Property="Foreground" Value="#DC2626"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="Qtd Movimentada" Binding="{Binding QuantidadeUnidades}" Width="130"/>
+
+                            <DataGridTemplateColumn Header="Status" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Margin="5,0,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="✔ Ativo"/>
+                                                    <Setter Property="Foreground" Value="#475569"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding FoiDesfeita}" Value="True">
+                                                            <Setter Property="Text" Value="❌ ANULADO"/>
+                                                            <Setter Property="Foreground" Value="#94A3B8"/>
+                                                            <Setter Property="FontStyle" Value="Italic"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Ações" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="↩ Desfazer Vale" Padding="8,3" Background="#EF4444" Foreground="White" 
+                                                FontWeight="SemiBold" BorderThickness="0" Click="BtnRollbackVale_Click" 
+                                                CommandParameter="{Binding LoteValeId}" Cursor="Hand">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="IsEnabled" Value="True"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding FoiDesfeita}" Value="True">
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                            <Setter Property="Background" Value="#E2E8F0"/>
+                                                            <Setter Property="Foreground" Value="#94A3B8"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
                 </Grid>
             </TabItem>
 
