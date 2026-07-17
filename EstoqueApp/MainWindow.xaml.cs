@@ -104,7 +104,6 @@ namespace EstoqueApp
         private List<Produto> FiltrarProdutosDoBanco(string termo)
         {
             return _todosProdutosBanco.Where(p =>
-                p.Localizacao != "DELETADO" &&
                 (p.Categoria != null && p.Categoria.ToLower().Contains(termo)) ||
                 (p.Dimensao != null && p.Dimensao.ToLower().Contains(termo)) ||
                 (p.Localizacao != null && p.Localizacao.ToLower().Contains(termo)) ||
@@ -239,14 +238,18 @@ namespace EstoqueApp
 
                 if (popup.ShowDialog() == true)
                 {
-                    Produto produtoResult = popup.ProdutoResultado;
-
-                    if (produtoResult.QuantidadeUnidadesTotal == -99)
+                    if (popup.FoiExcluido)
                     {
-                        produtoResult.Localizacao = "DELETADO";
+                        _dataService.ExcluirProduto(produtoSelecionado.Id);
+                        MessageBox.Show("Produto excluído definitivamente do estoque!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    else
+                    {
+                        Produto produtoAtualizado = popup.ProdutoResultado;
+                        _dataService.SalvarProduto(produtoAtualizado);
+                        MessageBox.Show("Alterações gravadas com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
 
-                    _dataService.SalvarProduto(produtoResult);
                     CarregarEstoqueNaTela();
                 }
             }

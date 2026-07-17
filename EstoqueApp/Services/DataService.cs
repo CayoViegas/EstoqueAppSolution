@@ -156,5 +156,14 @@ namespace EstoqueApp.Services
                     .ToList();
             }
         }
+
+        public void ExcluirProduto(int id)
+        {
+            using (var db = new LiteDatabase(_dbPath))
+            {
+                var col = db.GetCollection<Produto>("produtos");
+                col.Delete(id);
+            }
+        }
     }
 }

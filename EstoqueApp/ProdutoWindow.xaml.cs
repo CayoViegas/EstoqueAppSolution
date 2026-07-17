@@ -58,11 +58,10 @@ namespace EstoqueApp
         private void BtnExcluir_Click(object sender, RoutedEventArgs e)
         {
             var resposta = MessageBox.Show("Deseja realmente REMOVER este produto do estoque de forma definitiva?", "Confirmação de Exclusão", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
             if (resposta == MessageBoxResult.Yes)
             {
                 FoiExcluido = true;
-
-                ProdutoResultado.QuantidadeUnidadesTotal = -99;
                 DialogResult = true;
             }
         }
