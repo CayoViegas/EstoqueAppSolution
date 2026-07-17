@@ -56,5 +56,14 @@ namespace EstoqueApp.Models
                 return partes.Count > 0 ? string.Join(" | ", partes) : "-";
             }
         }
+
+        public int QuantidadeExibicaoPura
+        {
+            get
+            {
+                if (UnidadesPorFardo <= 1) return QuantidadeUnidadesTotal;
+                return QuantidadeUnidadesTotal / UnidadesPorFardo;
+            }
+        }
     }
 }

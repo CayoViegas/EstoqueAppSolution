@@ -33,11 +33,27 @@
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
-                        <StackPanel>
-                            <TextBlock Text="Localizar Produto" Foreground="#64748B" FontSize="14" Margin="0,0,0,5"/>
-                            <TextBox x:Name="txtBusca" FontSize="20" Padding="10" TextChanged="txtBusca_TextChanged"
-                                     ToolTip="Digite a cor, tamanho, categoria ou andar..."/>
-                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="7*"/>
+                                <ColumnDefinition Width="3*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                                <TextBlock Text="Localizar Produto" Foreground="#64748B" FontSize="14" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtBusca" FontSize="20" Padding="10" TextChanged="txtBusca_TextChanged"
+                                         ToolTip="Digite a cor, tamanho, categoria ou andar..."/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Ordenar Lista por:" Foreground="#64748B" FontSize="14" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="cmbOrdenacao" FontSize="16" Padding="10" SelectionChanged="cmbOrdenacao_SelectionChanged">
+                                    <ComboBoxItem Content="Andar / Localização"/>
+                                    <ComboBoxItem Content="Categoria (A-Z)"/>
+                                    <ComboBoxItem Content="Menor Estoque"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
                     </Border>
 
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
@@ -108,7 +124,20 @@
                                                     </DockPanel>
                                                 </StackPanel>
 
-                                                <Border Grid.Row="2" Background="#F8FAFC" Margin="-15,0,-15,-12" Padding="15,8" CornerRadius="0,0,10,0">
+                                                <Border Grid.Row="2" Margin="-15,0,-15,-12" Padding="15,8" CornerRadius="0,0,10,0"
+        Background="{Binding QuantidadeExibicaoPura, Converter={StaticResource HexToBrush}, ConverterParameter=AlertaEstoque}">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="#F8FAFC"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding QuantidadeExibicaoPura, Converter={StaticResource ColorToVisibility}}" Value="Visible">
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding QuantidadeUnidadesTotal}" Value="0">
+                                                                    <Setter Property="Background" Value="#FEE2E2"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
                                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                                         <TextBlock Text="ESTOQUE ATUAL: " FontSize="12" FontWeight="Bold" Foreground="#64748B" VerticalAlignment="Center" Margin="0,2,5,0"/>
                                                         <TextBlock Text="{Binding QuantidadeFormatadaExibicao}" FontSize="20" FontWeight="Black" Foreground="#1E3A8A"/>
@@ -221,7 +250,7 @@
                     <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="12" Margin="0,0,0,15">
                         <TextBlock FontSize="14" Foreground="#475569" TextWrapping="Wrap">
                             <Run FontWeight="Bold" Text="💡 Sistema de Segurança da Expedição:"/>
-                            <Run Text=" Abaixo estão listadas todas as movimentações. Clicar no botão 'Desfazer Vale' irá estornar o lote inteiro do estoque e marcar as linhas como anuladas automaticamente."/>
+                            <Run Text=" Abaixo estão listadas todas as movimentações. Clicar em 'Desfazer Vale' irá estornar o lote inteiro do estoque e anular o vale automaticamente."/>
                         </TextBlock>
                     </Border>
 
@@ -302,10 +331,8 @@
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-
                 </Grid>
             </TabItem>
-
         </TabControl>
     </Grid>
 </Window>

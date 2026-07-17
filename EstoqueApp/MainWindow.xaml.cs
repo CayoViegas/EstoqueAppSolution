@@ -21,7 +21,6 @@ namespace EstoqueApp
 
         private ObservableCollection<Produto> _produtosSelecaoVale;
         private ObservableCollection<ItemValeAuxiliar> _itensNoValeAtual;
-
         private ObservableCollection<Transacao> _historicoTransacoes;
 
         public MainWindow()
@@ -34,18 +33,39 @@ namespace EstoqueApp
             _itensNoValeAtual = new ObservableCollection<ItemValeAuxiliar>();
             GridItensVale.ItemsSource = _itensNoValeAtual;
 
+            cmbOrdenacao.SelectedIndex = 0;
             CarregarEstoqueNaTela();
         }
 
         private void CarregarEstoqueNaTela()
         {
             _todosProdutosBanco = _dataService.ObterTodosProdutos();
+            OrdenarAplicarLista();
+        }
 
-            _produtosExibicao = new ObservableCollection<Produto>(_todosProdutosBanco);
+        private void OrdenarAplicarLista()
+        {
+            if (_todosProdutosBanco == null) return;
+
+            List<Produto> listaOrdenada;
+
+            if (cmbOrdenacao.SelectedIndex == 1)
+                listaOrdenada = _todosProdutosBanco.OrderBy(x => x.Categoria).ThenBy(x => x.Dimensao).ToList();
+            else if (cmbOrdenacao.SelectedIndex == 2)
+                listaOrdenada = _todosProdutosBanco.OrderBy(x => x.QuantidadeUnidadesTotal).ToList();
+            else
+                listaOrdenada = _todosProdutosBanco.OrderBy(x => x.Localizacao).ThenBy(x => x.Categoria).ToList();
+
+            _produtosExibicao = new ObservableCollection<Produto>(listaOrdenada);
             ListaProdutos.ItemsSource = _produtosExibicao;
 
-            _produtosSelecaoVale = new ObservableCollection<Produto>(_todosProdutosBanco);
+            _produtosSelecaoVale = new ObservableCollection<Produto>(listaOrdenada);
             ListaSelecaoProdutos.ItemsSource = _produtosSelecaoVale;
+        }
+
+        private void cmbOrdenacao_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            OrdenarAplicarLista();
         }
 
         private void CarregarHistoricoNaTela()
@@ -57,12 +77,9 @@ namespace EstoqueApp
 
         private void AbasPrincipais_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (e.Source is TabControl)
+            if (e.Source is TabControl && AbasPrincipais.SelectedIndex == 2)
             {
-                if (AbasPrincipais.SelectedIndex == 2)
-                {
-                    CarregarHistoricoNaTela();
-                }
+                CarregarHistoricoNaTela();
             }
         }
 
@@ -87,6 +104,7 @@ namespace EstoqueApp
         private List<Produto> FiltrarProdutosDoBanco(string termo)
         {
             return _todosProdutosBanco.Where(p =>
+                p.Localizacao != "DELETADO" &&
                 (p.Categoria != null && p.Categoria.ToLower().Contains(termo)) ||
                 (p.Dimensao != null && p.Dimensao.ToLower().Contains(termo)) ||
                 (p.Localizacao != null && p.Localizacao.ToLower().Contains(termo)) ||
@@ -132,13 +150,9 @@ namespace EstoqueApp
             if (sender is Button btn && btn.DataContext is ItemValeAuxiliar item)
             {
                 if (item.QuantidadeMovimentada > 1)
-                {
                     item.QuantidadeMovimentada -= 1;
-                }
                 else
-                {
                     _itensNoValeAtual.Remove(item);
-                }
             }
         }
 
@@ -159,6 +173,23 @@ namespace EstoqueApp
             }
 
             string tipoMovimentacao = RadioSaida.IsChecked == true ? "SAÍDA" : "ENTRADA";
+
+            if (tipoMovimentacao == "SAÍDA")
+            {
+                foreach (var item in _itensNoValeAtual)
+                {
+                    if (item.ProdutoOriginal.QuantidadeUnidadesTotal <= 0)
+                    {
+                        MessageBox.Show($"Operação Cancelada! O produto '{item.Categoria} ({item.Dimensao})' está ZERADO no estoque e não pode sofrer saídas.", "Estoque Insuficiente", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    if (item.QuantidadeMovimentada > item.ProdutoOriginal.QuantidadeUnidadesTotal)
+                    {
+                        MessageBox.Show($"Operação Cancelada! Você está tentando retirar {item.QuantidadeMovimentada} de '{item.Categoria}', mas o saldo atual é de apenas {item.ProdutoOriginal.QuantidadeUnidadesTotal}.", "Estoque Insuficiente", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                }
+            }
 
             var listaParaProcessar = new List<(Produto produto, int quantidadeMovimentada)>();
             foreach (var item in _itensNoValeAtual)
@@ -195,7 +226,6 @@ namespace EstoqueApp
                 _dataService.SalvarProduto(novoProduto);
 
                 MessageBox.Show("Produto cadastrado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
-
                 CarregarEstoqueNaTela();
             }
         }
@@ -209,11 +239,14 @@ namespace EstoqueApp
 
                 if (popup.ShowDialog() == true)
                 {
-                    Produto produtoAtualizado = popup.ProdutoResultado;
-                    _dataService.SalvarProduto(produtoAtualizado);
+                    Produto produtoResult = popup.ProdutoResultado;
 
-                    MessageBox.Show("Produto updated com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+                    if (produtoResult.QuantidadeUnidadesTotal == -99)
+                    {
+                        produtoResult.Localizacao = "DELETADO";
+                    }
 
+                    _dataService.SalvarProduto(produtoResult);
                     CarregarEstoqueNaTela();
                 }
             }
@@ -235,7 +268,6 @@ namespace EstoqueApp
                     if (sucesso)
                     {
                         MessageBox.Show($"O {loteValeId} foi anulado e o estoque foi estornado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
-
                         CarregarEstoqueNaTela();
                         CarregarHistoricoNaTela();
                     }
@@ -280,13 +312,16 @@ namespace EstoqueApp
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
+            if (parameter?.ToString() == "AlertaEstoque" && value is int qtd)
+            {
+                if (qtd == 0) return (SolidColorBrush)new BrushConverter().ConvertFrom("#FEE2E2");
+                if (qtd < 10) return (SolidColorBrush)new BrushConverter().ConvertFrom("#FEF3C7");
+                return (SolidColorBrush)new BrushConverter().ConvertFrom("#F8FAFC");
+            }
+
             if (value is string hex && !string.IsNullOrEmpty(hex))
             {
-                try
-                {
-                    return (SolidColorBrush)new BrushConverter().ConvertFrom(hex);
-                }
-                catch { }
+                try { return (SolidColorBrush)new BrushConverter().ConvertFrom(hex); } catch { }
             }
             return parameter?.ToString() == "Texto" ? new SolidColorBrush(Color.FromRgb(33, 37, 41)) : Brushes.White;
         }
